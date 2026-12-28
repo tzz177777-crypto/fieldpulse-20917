@@ -75,16 +75,18 @@ jobs:
 
       - name: Patch apply and byte-level check
         run: |
-          mkdir -p ci-runs/patched
-          cp -a initial_workspace/. ci-runs/patched/
+          rm -rf /tmp/fp-patched
+          mkdir -p /tmp/fp-patched ci-runs
+          cp -a initial_workspace/. /tmp/fp-patched/
+          PATCH_FILE="$PWD/reference_solution/solution.patch"
           (
-            cd ci-runs/patched
-            git -c core.autocrlf=false apply --check ../../reference_solution/solution.patch
-            git -c core.autocrlf=false apply ../../reference_solution/solution.patch
+            cd /tmp/fp-patched
+            git -c core.autocrlf=false apply --check "$PATCH_FILE"
+            git -c core.autocrlf=false apply "$PATCH_FILE"
           )
-          diff -ru --exclude=.local --exclude=node_modules --exclude=dist --exclude=__pycache__ --exclude=.pytest_cache ci-runs/patched reference_solution
+          diff -ru --exclude=.local --exclude=node_modules --exclude=dist --exclude=__pycache__ --exclude=.pytest_cache --exclude=solution.patch /tmp/fp-patched reference_solution
           echo "PATCH BYTE DIFF CLEAN"
-          .venv/bin/python verifier/run_verifier.py --workspace ci-runs/patched --evidence ci-runs/patched-evidence
+          .venv/bin/python verifier/run_verifier.py --workspace /tmp/fp-patched --evidence ci-runs/patched-evidence
 
       - name: Upload Linux verification artifacts
         if: always()
