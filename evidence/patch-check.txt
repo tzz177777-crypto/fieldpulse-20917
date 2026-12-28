@@ -1,0 +1,9 @@
+git -c core.autocrlf=false apply --check: PASS
+git -c core.autocrlf=false apply: PASS
+All 21 files byte-identical to reference_solution (excluding solution.patch).
+Changes:
+backend/main.py
+frontend/src/legacy.css
+frontend/src/main.jsx
+frontend/src/responsive.css
+frontend/src/responsive.jsx

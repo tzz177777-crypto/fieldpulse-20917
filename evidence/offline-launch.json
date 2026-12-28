@@ -1,0 +1,22 @@
+[
+  {
+    "workspace": "initial_workspace",
+    "offline_python_bootstrap": true,
+    "status": [
+      200,
+      200
+    ],
+    "seed_count": 90,
+    "elapsed_seconds": 8.703
+  },
+  {
+    "workspace": "reference_solution",
+    "offline_python_bootstrap": true,
+    "status": [
+      200,
+      200
+    ],
+    "seed_count": 90,
+    "elapsed_seconds": 8.562
+  }
+]

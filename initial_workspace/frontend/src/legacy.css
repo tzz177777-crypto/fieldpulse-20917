@@ -1,0 +1,6 @@
+body { min-width:1260px }
+.workspace { grid-template-columns:minmax(0,1fr) 360px }
+table { width:1120px; max-width:100% }
+.actions { opacity:0; pointer-events:none }
+tr:hover .actions { opacity:1; pointer-events:auto }
+.actions button { width:24px; height:24px }

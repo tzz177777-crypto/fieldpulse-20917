@@ -1,0 +1,374 @@
+diff --git a/backend/main.py b/backend/main.py
+--- a/backend/main.py
++++ b/backend/main.py
+@@ -98,7 +98,9 @@
+ @app.get("/api/work-orders")
+ def orders(q: str = "", status: Status | None = None, priority: Priority | None = None,
+            region: Region | None = None, page: int = Query(1, ge=1), page_size: int = Query(12, ge=1, le=100),
+-           sort: str = "id", direction: Literal["asc","desc"] = "desc"):
++           sort: str = "id", direction: Literal["asc","desc"] = "desc",
++           view: Literal["full", "compact"] = "full", limit: int = Query(8, ge=1, le=30),
++           cursor: int = Query(0, ge=0, le=2_147_483_647)):
+     if sort not in SORT:
+         raise HTTPException(422, "Unknown sort")
+     where = ["archived=0"]
+@@ -116,6 +118,13 @@
+         db.execute("BEGIN")
+         counts = dict(db.execute("SELECT status,count(*)"+criteria+" GROUP BY status", values))
+         total = sum(counts.values())
++        # Offset cursors index the filtered, deterministically ordered result. Always
++        # project in SQL: compact requests never read large notes or JSON histories.
++        if view == "compact":
++            fields = "id,title,station,zone,region,priority,status,assignee,due"
++            rows = db.execute("SELECT "+fields+criteria+ordering, [*values,limit,cursor])
++            return {"items":[dict(row) for row in rows], "total":total, "counts":counts,
++                    "next_cursor":cursor+limit if cursor+limit < total else None}
+         rows = db.execute("SELECT *"+criteria+ordering, [*values,page_size,(page-1)*page_size])
+         return {"items":[decode(row) for row in rows], "total":total, "counts":counts, "page":page}
+ 
+diff --git a/frontend/src/legacy.css b/frontend/src/legacy.css
+deleted file mode 100644
+--- a/frontend/src/legacy.css
++++ /dev/null
+@@ -1,6 +0,0 @@
+-body { min-width:1260px }
+-.workspace { grid-template-columns:minmax(0,1fr) 360px }
+-table { width:1120px; max-width:100% }
+-.actions { opacity:0; pointer-events:none }
+-tr:hover .actions { opacity:1; pointer-events:auto }
+-.actions button { width:24px; height:24px }
+diff --git a/frontend/src/main.jsx b/frontend/src/main.jsx
+--- a/frontend/src/main.jsx
++++ b/frontend/src/main.jsx
+@@ -1,9 +1,16 @@
+ import React, { useEffect, useState } from 'react'
+ import { createRoot } from 'react-dom/client'
+-import { Header, Metrics, Desktop, Inspector, Icon, people, clear } from './ui'
++import { Header, Metrics, Icon, people, clear } from './ui'
+ import { query, details, update, download } from './api'
+ import './base.css'
+-import './legacy.css'
++import { Layout, useLayout } from './responsive'
++import './responsive.css'
++
++const storageKey = 'fieldpulse.drafts.v1'
++function storedDrafts() {
++  try { return JSON.parse(localStorage.getItem(storageKey)) || {} }
++  catch { return {} }
++}
+ 
+ function App() {
+   const [filters, setFilters] = useState(clear)
+@@ -13,17 +20,32 @@
+   const [active, setActive] = useState(null)
+   const [order, setOrder] = useState(null)
+   const [selected, setSelected] = useState([])
+-  const [drafts, setDrafts] = useState({})
++  const [drafts, setDrafts] = useState(storedDrafts)
+   const [assigning, assign] = useState(null)
+   const [revision, refresh] = useState(0)
+   const [error, setError] = useState('')
+   const [busy, setBusy] = useState(false)
+-  
++  const [sheet, setSheet] = useState(null)
++  const layout = useLayout()
++  const { compact } = layout
++  const [cursors, setCursors] = useState([0])
++
++  useEffect(() => {
++    try { localStorage.setItem(storageKey, JSON.stringify(drafts)) }
++    catch { setError('本地存储不可用，草稿仅保留至本次页面关闭。') }
++  }, [drafts])
++
++  useEffect(() => {
++    setPage(0)
++    setCursors(previous => previous.length === 1 ? previous : [0])
++    if (!compact) setSheet(null)
++  }, [compact])
+ 
+   useEffect(() => {
+     const request = new AbortController()
+     setBusy(true)
+-    const paging = {page:page+1, page_size:12}
++    const paging = compact ? {view:'compact', limit:8, cursor:cursors[page] ?? 0}
++      : {page:page+1, page_size:12}
+     query(filters, sort, paging, request.signal).then(data => {
+       if (request.signal.aborted) return
+       if (page > 0 && !data.items.length) {
+@@ -37,18 +59,20 @@
+       if (!request.signal.aborted) { setError(err.message); setBusy(false) }
+     })
+     return () => request.abort()
+-  }, [filters, sort, page, revision])
++  }, [filters, sort, page, revision, compact, cursors])
+ 
+   useEffect(() => {
+     if (!active) { setOrder(null); return }
++    if (compact && sheet !== 'detail') return
+     const request = new AbortController()
+     details(active, request.signal).then(value => {
+       if (!request.signal.aborted) setOrder(value)
+     }).catch(err => { if (!request.signal.aborted) setError(err.message) })
+     return () => request.abort()
+-  }, [active, revision])
++  }, [active, revision, compact, sheet])
+ 
+   function goto(index) {
++    if (compact && index > page) setCursors([...cursors.slice(0,index),result.next_cursor])
+     setPage(index)
+     setSelected([])
+   }
+@@ -78,7 +102,7 @@
+         setSelected([])
+         if (fields.archived && ids.includes(active)) {
+           setActive(null)
+-          
++          setSheet(null)
+         }
+       }
+       refresh(n => n+1)
+@@ -88,8 +112,8 @@
+   const props = {
+     result, filters, change, sort, reorder, selected, setSelected, active, page, goto, mutate,
+     order: order?.id===active ? order : null,
+-    next: (page+1)*12 < result.total,
+-    inspect(id) { setActive(id) },
++    next: compact ? result.next_cursor != null : (page+1)*12 < result.total,
++    inspect(id) { setActive(id); if (compact) setSheet('detail') },
+     assign, drafts, edit(id,value) { setDrafts(old => ({...old, [id]:value})) },
+     exportFile(fmt) { download(filters,sort,fmt).catch(err => setError(err.message)) }
+   }
+@@ -99,7 +123,7 @@
+     <main aria-busy={busy}>
+       {error && <div role="alert">{error}<button aria-label="关闭提示" onClick={() => setError('')}><Icon name="close"/></button></div>}
+       <Metrics result={result}/>
+-      <div className="workspace"><Desktop {...props}/><Inspector {...props}/></div>
++      <Layout {...props} layout={layout} sheet={sheet} setSheet={setSheet}/>
+     </main>
+     {assigning && <dialog aria-label="指派负责人" className="assign" onCancel={() => assign(null)}
+       ref={el => { if (el && !el.open) el.showModal() }}>
+diff --git a/frontend/src/responsive.css b/frontend/src/responsive.css
+new file mode 100644
+--- /dev/null
++++ b/frontend/src/responsive.css
+@@ -0,0 +1,99 @@
++:root { --compact:0 }
++[data-mode=css] .stream { display:none }
++@media (min-width:1024px) and (max-width:1320px) {
++  .workspace { gap:10px; grid-template-columns:minmax(0,1fr) min(380px,31vw) }
++  main { padding:14px }
++  .ledger :is(th,td) { padding:9px 3px }
++  .ledger .badge { padding:3px 4px }
++  .ledger .actions { gap:1px }
++  .ledger .actions button { width:26px }
++  .bar { gap:6px; padding:10px }
++  .bar :is(button,select) { padding:7px }
++}
++@media (max-width:1023px) {
++  :root { --compact:1 }
++  [data-mode=css] .workspace { display:none }
++  [data-mode=css] .stream { display:block }
++  main { padding:16px }
++  .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:8px }
++  .metric { padding:12px 16px }
++  :is(button, input, select) { min-height:44px; min-width:44px }
++  button { -webkit-tap-highlight-color:transparent }
++  button:active { box-shadow:inset 0 0 0 2px #60a5fa }
++  .inspector { position:static; padding:0; border:0; padding-bottom:12px }
++  .inspector h2 { display:none }
++  .summary { padding-top:0; border:0 }
++}
++.mobile-tools,.applied,.card-head,.quick,.place,.sheet-head,.confirm { display:flex; align-items:center; gap:9px }
++.mobile-tools { background:var(--paper); padding:10px 0 12px; position:sticky; top:0; z-index:2 }
++.mobile-tools .primary { padding-inline:16px }
++.applied { color:var(--blue); justify-content:space-between; overflow-wrap:anywhere; margin-bottom:10px }
++.resume { width:100%; margin-bottom:10px }
++.cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
++article { padding:16px; border:1px solid var(--line); border-radius:12px; background:white; display:flex; flex-direction:column }
++article.active { border-color:#93b4ef; box-shadow:inset 3px 0 var(--blue) }
++.card-head { flex-wrap:wrap }
++.card-head small { margin-right:auto; font-size:14px }
++.card-head em { color:var(--muted); font-style:normal; font-size:12px }
++article h3 { font-size:17px; margin:10px 0 }
++.place { color:var(--muted); font-size:13px; margin-bottom:8px; flex-wrap:wrap; overflow-wrap:anywhere }
++.place time { margin-left:auto }
++.place span+span { padding-left:9px; border-left:1px solid #cbd5e1 }
++.quick { border-top:1px solid var(--line); padding-top:12px; margin-top:auto; justify-content:space-between; flex-wrap:wrap }
++.quick .actions { gap:4px }
++.quick .actions button { width:auto; min-width:56px; padding:0 6px; background:var(--paper); font-size:13px }
++.inspect { color:var(--blue); border-color:#bfdbfe; background:#eff6ff }
++.sheet { position:fixed; margin:auto auto 0; border-radius:18px 18px 0 0; padding:0; width:min(100%,600px); max-width:100%; max-height:94dvh; overscroll-behavior:contain }
++.sheet>section { padding:0 18px max(16px,env(safe-area-inset-bottom)) }
++.sheet-head { background:white; justify-content:space-between; position:sticky; top:0; border-bottom:1px solid var(--line); padding:10px 0 }
++.sheet-head button { border:0 }
++body:has(dialog[open]) { overflow-y:hidden }
++fieldset { border:0; padding:0; margin:16px 0; min-width:0; display:flex; flex-wrap:wrap; gap:7px }
++legend { font-weight:600; padding:0 0 8px }
++fieldset button { flex:1; background:var(--paper); border-color:var(--line); padding-inline:7px }
++fieldset button[aria-pressed=true] { color:var(--blue); border-color:var(--blue); background:#eff6ff }
++.confirm { position:sticky; bottom:0; background:white; padding-top:10px; border-top:1px solid var(--line) }
++.confirm button { flex:1 }
++.confirm .primary { flex:2 }
++[data-mode=phone] .cards { grid-template-columns:minmax(0,1fr) }
++@media (max-width:767px), (orientation:landscape) and (max-height:500px) and (max-width:1023px) {
++  [data-mode=css] .cards { grid-template-columns:minmax(0,1fr) }
++  main { padding:12px }
++  header { gap:12px; height:58px; padding:0 14px }
++  header strong { padding-left:12px; font-size:14px }
++  .brand { font-size:18px; gap:6px }
++  .brand>span { width:29px; height:29px }
++  .shift { font-size:0; gap:0 }
++  .shift b { margin-left:6px; width:28px; line-height:28px; font-size:12px }
++  .metrics { gap:8px; margin-bottom:2px }
++  .metric { gap:7px; padding:12px 10px; font-size:12px }
++  .symbol { width:29px; height:29px; border-radius:7px }
++  .symbol svg { width:18px }
++  .metric>div:not(.ratio) { flex:1; display:flex; align-items:center; justify-content:space-between }
++  .metric strong { font-size:21px }
++  .ratio { display:none }
++  .cards { gap:12px }
++  article { padding:14px }
++}
++@media (max-height:500px) and (min-width:640px) and (max-width:1023px) {
++  header { height:48px }
++  main { padding:8px 14px }
++  .metrics { grid-template-columns:repeat(4,minmax(0,1fr)) }
++  .metric { padding:6px 10px }
++  .mobile-tools { padding:6px 0 }
++  article { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:18px }
++  article h3,.card-head,.quick { grid-column:1/-1 }
++  article h3 { margin:5px 0 }
++  .quick { padding-top:8px }
++  .sheet { width:min(100%,810px) }
++  .options { display:grid; grid-template-columns:1fr 1.1fr; gap:8px }
++  fieldset { margin:5px 0 }
++  fieldset:last-child { grid-column:1/-1 }
++  .sheet-head { padding:4px 0 }
++}
++@media (max-width:365px) {
++  .shift { display:none }
++  .symbol { display:none }
++  .quick .actions button { min-width:48px; padding:0 3px }
++  .quick .actions svg { display:none }
++}
+diff --git a/frontend/src/responsive.jsx b/frontend/src/responsive.jsx
+new file mode 100644
+--- /dev/null
++++ b/frontend/src/responsive.jsx
+@@ -0,0 +1,116 @@
++import React, { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
++import { createPortal } from 'react-dom'
++import { Actions, Badge, Desktop, Icon, Inspector, Pager, Search, choices, clear, code, when } from './ui'
++
++const adaptive = new URLSearchParams(location.search).get('layout') === 'adaptive'
++
++// A. CSS owns layout. Observe the CSS data policy solely to choose the REST projection.
++function cssPolicy() {
++  return getComputedStyle(document.documentElement).getPropertyValue('--compact').trim() === '1'
++}
++function observePolicy(notify) {
++  const observer = new ResizeObserver(notify)
++  observer.observe(document.documentElement)
++  return () => observer.disconnect()
++}
++
++// B. Subscribe to viewport transitions and mount exactly one view tree.
++const narrow = adaptive && matchMedia('(max-width:1023px)')
++const phone = adaptive && matchMedia('(max-width:767px), (orientation:landscape) and (max-height:500px)')
++function subscribe(notify) {
++  const queries = [narrow,phone]
++  queries.forEach(media => media.addEventListener('change',notify))
++  return () => queries.forEach(media => media.removeEventListener('change',notify))
++}
++function breakpoint() {
++  return !narrow.matches ? 'wide' : phone.matches ? 'phone' : 'tablet'
++}
++
++export function useLayout() {
++  const value = useSyncExternalStore(adaptive ? subscribe : observePolicy, adaptive ? breakpoint : cssPolicy)
++  return adaptive ? {mode:value, compact:value!=='wide'} : {mode:'css', compact:value}
++}
++
++function Sheet({ label, test, close, children }) {
++  const ref = useRef()
++  useLayoutEffect(() => {
++    const el = ref.current
++    el.showModal()
++    return () => el.close()
++  }, [])
++  const dialog = <dialog ref={ref} data-testid={test} aria-label={label} className="sheet"
++    onCancel={close} onClick={e => { if (e.target===ref.current) close() }}>
++    <section>
++      <div className="sheet-head"><h2>{label}</h2>
++        <button aria-label="关闭" data-testid="close" onClick={close}><Icon name="close" size={22}/></button>
++      </div>
++      {children}
++    </section>
++  </dialog>
++  return adaptive ? createPortal(dialog, document.body) : dialog
++}
++
++function FilterSheet({ filters, change, close }) {
++  const [pending, setPending] = useState(filters)
++  return <Sheet label="筛选工单" test="mobile-filter-drawer" close={close}>
++    <div className="options">
++      {Object.entries(choices).map(([key,[label,...values]]) => <fieldset key={key}>
++        <legend>{label}</legend>
++        {['',...values].map(value => <button key={value} aria-pressed={value===pending[key]}
++          data-testid={'chip-'+key+'-'+(value || 'all')}
++          onClick={() => setPending({...pending,[key]:value})}>{value || '全部'}</button>)}
++      </fieldset>)}
++    </div>
++    <div className="confirm">
++      <button data-testid="reset" onClick={() => setPending(clear)}>重置</button>
++      <button data-testid="apply" className="primary" onClick={() => {change(pending); close()}}>应用筛选</button>
++    </div>
++  </Sheet>
++}
++
++function Stream(props) {
++  const { filters, change, result, inspect, setSheet, active, drafts } = props
++  const tokens = Object.values(filters).filter(Boolean)
++  return <section className="stream">
++    <div className="mobile-tools">
++      <Search value={filters.q} onChange={q => change({...filters,q})}/>
++      <button data-testid="filters" className="primary" onClick={() => setSheet('filter')}>
++        <Icon name="filter" size={19}/>筛选{tokens.length ? ' '+tokens.length : ''}</button>
++    </div>
++    {tokens.length>0 && <div className="applied" data-testid="applied">{tokens.join(' · ')}
++      <button onClick={() => change(clear)}>清除</button></div>}
++    {active && !result.items.some(o => o.id===active) &&
++      <button className="resume" onClick={() => inspect(active)}>查看已选工单 {code(active)}</button>}
++    <div data-testid="orders-card-list" className="cards">
++      {result.items.map(order => <article data-order={order.id} key={order.id} aria-current={active===order.id}
++        className={active===order.id ? 'active':''}>
++        <div className="card-head"><small data-testid="code">{code(order.id)}</small>
++          {drafts[order.id]!==undefined && <em>草稿</em>}
++          <Badge order={order} field="priority"/><Badge order={order} field="status"/></div>
++        <h3 data-testid="title">{order.title}</h3>
++        <div className="place"><Icon name="locate"/><span data-testid="station">{order.station}</span>
++          <span data-testid="zone">{order.zone}</span></div>
++        <div className="place"><Icon name="person"/><span data-testid="assignee">{order.assignee}</span>
++          <time>{when(order.due)} 截止</time></div>
++        <div className="quick"><Actions {...props} order={order} labels/>
++          <button className="inspect" data-testid="open" onClick={() => inspect(order.id)}>详情<Icon name="right" size={15}/></button>
++        </div>
++      </article>)}
++    </div>
++    <Pager {...props}/>
++  </section>
++}
++
++export function Layout({ layout, sheet, setSheet, ...props }) {
++  const close = () => setSheet(null)
++  return <div data-mode={layout.mode}>
++    {(!adaptive || !layout.compact) && <div className="workspace">
++      <Desktop {...props}/><Inspector {...props}/>
++    </div>}
++    {(!adaptive || layout.compact) && <Stream {...props} setSheet={setSheet}/>}
++    {layout.compact && sheet==='filter' && <FilterSheet {...props} close={close}/>}
++    {layout.compact && sheet==='detail' && <Sheet label="工单详情" test="detail-sheet" close={close}>
++      <Inspector {...props}/>
++    </Sheet>}
++  </div>
++}

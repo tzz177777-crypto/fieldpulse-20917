@@ -1,0 +1,237 @@
+{
+  "workspace": "reference_solution",
+  "layout": "adaptive",
+  "status": "PASS",
+  "passed": 26,
+  "total": 26,
+  "started_in_seconds": 3.969,
+  "utc": "2026-12-27T19:34:48.273498+00:00",
+  "engine": "159.0.8154.113",
+  "node": "v22.17.0",
+  "python": "3.12.14",
+  "screenshots": [
+    "screenshots/desktop.png",
+    "screenshots/landscape-filter.png",
+    "screenshots/landscape.png",
+    "screenshots/long-title.png",
+    "screenshots/portrait-filter.png",
+    "screenshots/portrait.png",
+    "screenshots/tablet-detail.png",
+    "screenshots/tablet.png"
+  ],
+  "checks": [
+    {
+      "name": "api.seed_and_legacy_api",
+      "passed": true,
+      "detail": {
+        "seed_count": 90,
+        "page_size": 7
+      }
+    },
+    {
+      "name": "api.projection",
+      "passed": true,
+      "detail": {
+        "compact_bytes": 1736,
+        "full_bytes": 5310
+      }
+    },
+    {
+      "name": "api.cursor_and_validation",
+      "passed": true,
+      "detail": {
+        "filtered_rows": 23,
+        "invalid_requests": 6
+      }
+    },
+    {
+      "name": "width.desktop",
+      "passed": true,
+      "detail": {
+        "scrollWidth": 1440,
+        "viewport": [
+          1440,
+          900
+        ]
+      }
+    },
+    {
+      "name": "width.tablet",
+      "passed": true,
+      "detail": {
+        "scrollWidth": 768,
+        "viewport": [
+          768,
+          1024
+        ]
+      }
+    },
+    {
+      "name": "width.portrait",
+      "passed": true,
+      "detail": {
+        "scrollWidth": 390,
+        "viewport": [
+          390,
+          844
+        ]
+      }
+    },
+    {
+      "name": "width.landscape",
+      "passed": true,
+      "detail": {
+        "scrollWidth": 844,
+        "viewport": [
+          844,
+          390
+        ]
+      }
+    },
+    {
+      "name": "mobile.render",
+      "passed": true,
+      "detail": {
+        "samples_ms": [
+          96.5,
+          95.6,
+          102
+        ],
+        "median_ms": 96.5
+      }
+    },
+    {
+      "name": "geometry.desktop",
+      "passed": true,
+      "detail": {
+        "ids": [
+          91,
+          92
+        ],
+        "titles": [
+          "临时复核 13d125293d33｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 dc9d6229fd64f8c89b693a2e5aba214e99e4",
+          "临时复核 0fa12f96fb23｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 de01cdd76a40af88a0035352256a40790be6"
+        ]
+      }
+    },
+    {
+      "name": "geometry.tablet",
+      "passed": true,
+      "detail": {
+        "ids": [
+          91,
+          92
+        ],
+        "titles": [
+          "临时复核 13d125293d33｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 dc9d6229fd64f8c89b693a2e5aba214e99e4",
+          "临时复核 0fa12f96fb23｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 de01cdd76a40af88a0035352256a40790be6"
+        ]
+      }
+    },
+    {
+      "name": "geometry.portrait",
+      "passed": true,
+      "detail": {
+        "ids": [
+          91,
+          92
+        ],
+        "titles": [
+          "临时复核 13d125293d33｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 dc9d6229fd64f8c89b693a2e5aba214e99e4",
+          "临时复核 0fa12f96fb23｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 de01cdd76a40af88a0035352256a40790be6"
+        ]
+      }
+    },
+    {
+      "name": "geometry.landscape",
+      "passed": true,
+      "detail": {
+        "ids": [
+          91,
+          92
+        ],
+        "titles": [
+          "临时复核 13d125293d33｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 dc9d6229fd64f8c89b693a2e5aba214e99e4",
+          "临时复核 0fa12f96fb23｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 de01cdd76a40af88a0035352256a40790be6"
+        ]
+      }
+    },
+    {
+      "name": "tablet.inspector",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "touch.portrait",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "touch.landscape",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "touch.filter",
+      "passed": true,
+      "detail": {
+        "compact_bytes": 1706,
+        "full_bytes": 5265
+      }
+    },
+    {
+      "name": "touch.cursor",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "resize.state",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "desktop.sort",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "desktop.csv",
+      "passed": true,
+      "detail": {
+        "rows": 25
+      }
+    },
+    {
+      "name": "desktop.json",
+      "passed": true,
+      "detail": {
+        "rows": 25
+      }
+    },
+    {
+      "name": "desktop.note",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "desktop.batch-status",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "desktop.batch-assignee",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "desktop.batch-archive",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "mobile.offline-draft",
+      "passed": true,
+      "detail": "OK"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+initial FAIL 11/26 | process=1 | ready=3.969s | expected=True
+  2026-12-26T21:28:13.299069+00:00 Chromium 159.0.8154.113 Node v22.17.0 Python 3.12.14
+   PASS api.seed_and_legacy_api {"seed_count": 90, "page_size": 7}
+   FAIL api.projection ["E     At index 0 diff: {'id': 90, 'title': '1号主变高压侧套管红外复测', 'station': '北岭变电站', 'zone': '主变区', 'region': '北区', 'priority': '紧急', 'status': '进行中', 'assignee': '陈一', 'due': '2026-12-27T09:00', 'asset': '220 kV · 主变 01', 'description': '复核上次测温记录，补充三相热像和环境温度。', 'checklist': ['核对巡检区域与设备编号', '复核上次测温记录，补充三相热像和环境温度。', '附现场记录，提交值班负责人复核'], 'history': [{'time': '2026-12-26T21:00', 'text': '计划班组生成周期巡检工单'}, {'time': '2026-12-27T03:00', 'text': '值班人员确认设备台账与巡检范围'}], 'note': '', 'archived': 0} != {'assignee': '陈一', 'id': 90, 'title': '1号主变高压侧套管红外复测', 'station': '北岭变电站', 'region': '北区', 'prio...", "E     ", "E     ...Full output truncated (3 lines hidden), use '-vv' to show"]
+   FAIL api.cursor_and_validation ["    assert 0 < len(result[\"items\"]) <= 7 and result[\"total\"] == len(expected)", "E   AssertionError: assert (12 <= 7)", "E    +  where 12 = len([{'archived': 0, 'asset': '110 kV · 断路器 02', 'assignee': '苏遥', 'checklist': ['核对巡检区域与设备编号', '核对现场指示与后台信号，记录异常时间。', '附现...t': '110 kV · 直流屏 03', 'assignee': '林舟', 'checklist': ['核对巡检区域与设备编号', '核对监测终端与交接记录的差异。', '附现场记录，提交值班负责人复核'], ...}, ...])"]
+   PASS width.desktop {"scrollWidth": 1440, "viewport": [1440, 900]}
+   FAIL width.tablet "Mobile layout viewport 1260x1680 instead of 768x1024. Fixed CSS viewport {\"innerWidth\":768,\"scrollWidth\":1260}"
+   FAIL width.portrait "Mobile layout viewport 1260x2727 instead of 390x844. Fixed CSS viewport {\"innerWidth\":390,\"scrollWidth\":1260}"
+   FAIL width.landscape "Mobile layout viewport 1260x583 instead of 844x390. Fixed CSS viewport {\"innerWidth\":844,\"scrollWidth\":1260}"
+   PASS mobile.render {"samples_ms": [104.4, 101.2, 114.8], "median_ms": 104.4}
+   PASS geometry.desktop {"ids": [91, 92], "titles": ["临时复核 8f2cb89381f8｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 947649c936c3941095808e9b5420c6825e16", "临时复核 13e3bb45aebf｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 93537201a4c033299bb4f8f65b4aa521bdc2"]}
+   FAIL geometry.tablet "assign: invisible"
+   FAIL geometry.portrait "assign: invisible"
+   FAIL geometry.landscape "assign: invisible"
+   FAIL tablet.inspector "Missing actual compact request with limit/cursor"
+   FAIL touch.portrait "assign: invisible"
+   FAIL touch.landscape "assign: invisible"
+   FAIL touch.filter "Missing locator('[data-testid=\"filters\"]:visible').first()"
+   FAIL touch.cursor "Missing actual compact request with limit/cursor"
+   FAIL resize.state "locator.waitFor: Timeout 1800ms exceeded.\nCall log:\n  - waiting for locator('[data-testid=\"orders-card-list\"]:visible').first() to be visible\n"
+   PASS desktop.sort "OK"
+   PASS desktop.csv {"rows": 25}
+   PASS desktop.json {"rows": 25}
+   PASS desktop.note "OK"
+   PASS desktop.batch-status "OK"
+   PASS desktop.batch-assignee "OK"
+   PASS desktop.batch-archive "OK"
+   FAIL mobile.offline-draft "locator.tap: Timeout 1800ms exceeded.\nCall log:\n  - waiting for locator('[data-testid=\"close\"]:visible').first()\n"
+clipped FAIL 17/26 | process=1 | ready=3.953s | expected=True
+  2026-12-26T21:28:30.591897+00:00 Chromium 159.0.8154.113 Node v22.17.0 Python 3.12.14
+   PASS api.seed_and_legacy_api {"seed_count": 90, "page_size": 7}
+   PASS api.projection {"compact_bytes": 1736, "full_bytes": 5310}
+   PASS api.cursor_and_validation {"filtered_rows": 23, "invalid_requests": 6}
+   PASS width.desktop {"scrollWidth": 1440, "viewport": [1440, 900]}
+   PASS width.tablet {"scrollWidth": 768, "viewport": [768, 1024]}
+   PASS width.portrait {"scrollWidth": 390, "viewport": [390, 844]}
+   PASS width.landscape {"scrollWidth": 844, "viewport": [844, 390]}
+   FAIL mobile.render "page.waitForFunction: Timeout 1800ms exceeded."
+   PASS geometry.desktop {"ids": [91, 92], "titles": ["临时复核 31bbd696df79｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 c4ca6dca5de3f3b854e67bd1f36df995d155", "临时复核 e2a6b3746e22｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 6185d88594da6920715ef5d8783cc4b9d220"]}
+   FAIL geometry.tablet "zone: invisible"
+   FAIL geometry.portrait "title: outside viewport {\"x\":27,\"y\":305,\"width\":1230,\"height\":25.5,\"top\":305,\"right\":1257,\"bottom\":330.5,\"left\":27}"
+   FAIL geometry.landscape "title: outside viewport {\"x\":29,\"y\":201,\"width\":1230,\"height\":25.5,\"top\":201,\"right\":1259,\"bottom\":226.5,\"left\":29}"
+   PASS tablet.inspector "OK"
+   FAIL touch.portrait "open: outside viewport {\"x\":1187,\"y\":408.5,\"width\":70,\"height\":44,\"top\":408.5,\"right\":1257,\"bottom\":452.5,\"left\":1187}"
+   FAIL touch.landscape "open: outside viewport {\"x\":1189,\"y\":268,\"width\":70,\"height\":44,\"top\":268,\"right\":1259,\"bottom\":312,\"left\":1189}"
+   PASS touch.filter {"compact_bytes": 1706, "full_bytes": 5265}
+   PASS touch.cursor "OK"
+   FAIL resize.state "locator.click: Timeout 1800ms exceeded.\nCall log:\n  - waiting for locator('[data-order=\"91\"]:visible').first().getByTestId('open')\n    - locator resolved to <button class=\"inspect\" data-testid=\"open\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - element is outside of the viewport\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable"
+   PASS desktop.sort "OK"
+   PASS desktop.csv {"rows": 25}
+   PASS desktop.json {"rows": 25}
+   PASS desktop.note "OK"
+   FAIL desktop.batch-status "Missing batch status"
+   PASS desktop.batch-assignee "OK"
+   PASS desktop.batch-archive "OK"
+   FAIL mobile.offline-draft "locator.tap: Timeout 1800ms exceeded.\nCall log:\n  - waiting for locator('[data-order=\"90\"]:visible').first().getByTestId('open')\n    - locator resolved to <button class=\"inspect\" data-testid=\"open\">…</button>\n  - attempting tap action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - element is outside of the viewport\n    - retrying tap action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n     "
+reference-A PASS 26/26 | process=0 | ready=3.922s | expected=True
+  2026-12-26T21:28:43.662794+00:00 Chromium 159.0.8154.113 Node v22.17.0 Python 3.12.14
+   PASS api.seed_and_legacy_api {"seed_count": 90, "page_size": 7}
+   PASS api.projection {"compact_bytes": 1736, "full_bytes": 5310}
+   PASS api.cursor_and_validation {"filtered_rows": 23, "invalid_requests": 6}
+   PASS width.desktop {"scrollWidth": 1440, "viewport": [1440, 900]}
+   PASS width.tablet {"scrollWidth": 768, "viewport": [768, 1024]}
+   PASS width.portrait {"scrollWidth": 390, "viewport": [390, 844]}
+   PASS width.landscape {"scrollWidth": 844, "viewport": [844, 390]}
+   PASS mobile.render {"samples_ms": [127.3, 107.3, 103.4], "median_ms": 107.3}
+   PASS geometry.desktop {"ids": [91, 92], "titles": ["临时复核 c2f90be63353｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 f5c71cabec2ce3e79d0159120c7f8322c6a5", "临时复核 5b1ba28ca846｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 d1d18bb278ac556737ccfda1f4e3abad3ceb"]}
+   PASS geometry.tablet {"ids": [91, 92], "titles": ["临时复核 c2f90be63353｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 f5c71cabec2ce3e79d0159120c7f8322c6a5", "临时复核 5b1ba28ca846｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 d1d18bb278ac556737ccfda1f4e3abad3ceb"]}
+   PASS geometry.portrait {"ids": [91, 92], "titles": ["临时复核 c2f90be63353｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 f5c71cabec2ce3e79d0159120c7f8322c6a5", "临时复核 5b1ba28ca846｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 d1d18bb278ac556737ccfda1f4e3abad3ceb"]}
+   PASS geometry.landscape {"ids": [91, 92], "titles": ["临时复核 c2f90be63353｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 f5c71cabec2ce3e79d0159120c7f8322c6a5", "临时复核 5b1ba28ca846｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 d1d18bb278ac556737ccfda1f4e3abad3ceb"]}
+   PASS tablet.inspector "OK"
+   PASS touch.portrait "OK"
+   PASS touch.landscape "OK"
+   PASS touch.filter {"compact_bytes": 1706, "full_bytes": 5265}
+   PASS touch.cursor "OK"
+   PASS resize.state "OK"
+   PASS desktop.sort "OK"
+   PASS desktop.csv {"rows": 25}
+   PASS desktop.json {"rows": 25}
+   PASS desktop.note "OK"
+   PASS desktop.batch-status "OK"
+   PASS desktop.batch-assignee "OK"
+   PASS desktop.batch-archive "OK"
+   PASS mobile.offline-draft "OK"
+alternative-B PASS 26/26 | process=0 | ready=3.937s | expected=True
+  2026-12-26T21:28:56.822407+00:00 Chromium 159.0.8154.113 Node v22.17.0 Python 3.12.14
+   PASS api.seed_and_legacy_api {"seed_count": 90, "page_size": 7}
+   PASS api.projection {"compact_bytes": 1736, "full_bytes": 5310}
+   PASS api.cursor_and_validation {"filtered_rows": 23, "invalid_requests": 6}
+   PASS width.desktop {"scrollWidth": 1440, "viewport": [1440, 900]}
+   PASS width.tablet {"scrollWidth": 768, "viewport": [768, 1024]}
+   PASS width.portrait {"scrollWidth": 390, "viewport": [390, 844]}
+   PASS width.landscape {"scrollWidth": 844, "viewport": [844, 390]}
+   PASS mobile.render {"samples_ms": [99.6, 95.3, 91.3], "median_ms": 95.3}
+   PASS geometry.desktop {"ids": [91, 92], "titles": ["临时复核 26ed18675761｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 f36ea4645fb5df989e6a0caaf605f981d4a6", "临时复核 bfe51e7c40eb｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 cfba7cbeabe1307562834d3019b27d18ce51"]}
+   PASS geometry.tablet {"ids": [91, 92], "titles": ["临时复核 26ed18675761｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 f36ea4645fb5df989e6a0caaf605f981d4a6", "临时复核 bfe51e7c40eb｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 cfba7cbeabe1307562834d3019b27d18ce51"]}
+   PASS geometry.portrait {"ids": [91, 92], "titles": ["临时复核 26ed18675761｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 f36ea4645fb5df989e6a0caaf605f981d4a6", "临时复核 bfe51e7c40eb｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 cfba7cbeabe1307562834d3019b27d18ce51"]}
+   PASS geometry.landscape {"ids": [91, 92], "titles": ["临时复核 26ed18675761｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 f36ea4645fb5df989e6a0caaf605f981d4a6", "临时复核 bfe51e7c40eb｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 cfba7cbeabe1307562834d3019b27d18ce51"]}
+   PASS tablet.inspector "OK"
+   PASS touch.portrait "OK"
+   PASS touch.landscape "OK"
+   PASS touch.filter {"compact_bytes": 1706, "full_bytes": 5265}
+   PASS touch.cursor "OK"
+   PASS resize.state "OK"
+   PASS desktop.sort "OK"
+   PASS desktop.csv {"rows": 25}
+   PASS desktop.json {"rows": 25}
+   PASS desktop.note "OK"
+   PASS desktop.batch-status "OK"
+   PASS desktop.batch-assignee "OK"
+   PASS desktop.batch-archive "OK"
+   PASS mobile.offline-draft "OK"
+MATRIX PASS

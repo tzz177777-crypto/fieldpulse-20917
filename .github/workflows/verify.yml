@@ -1,0 +1,153 @@
+name: Verify FieldPulse #20917
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  linux-verifier:
+    name: Linux Verifier, Matrix & Patch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Environment info
+        run: |
+          uname -a
+          python3 --version
+          node --version
+          npm --version
+          which google-chrome || true
+          google-chrome --version || true
+
+      - name: Check package integrity (stdlib + sha256sum)
+        run: |
+          python3 verifier/check_package.py --hashes --evidence
+          sha256sum -c SHA256SUMS.txt > ci-sha256.log
+          echo "sha256sum verified lines: $(wc -l < ci-sha256.log)"
+
+      - name: Create venv and install offline wheels
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --no-index --find-links offline/wheels -r verifier/requirements.lock
+          .venv/bin/python -m pip check
+
+      - name: Ensure Chromium available
+        id: chrome
+        run: |
+          CHROME=$(which google-chrome || which chromium-browser || which chromium || true)
+          if [ -z "$CHROME" ]; then
+            echo "No system Chrome found, installing Playwright Chromium"
+            mkdir -p /tmp/pw-install
+            cp verifier/package-lock.json /tmp/pw-install/package-lock.json
+            .venv/bin/python offline/setup_deps.py /tmp/pw-install
+            NODE_PATH=/tmp/pw-install/node_modules node -e "console.log(require('playwright').chromium.executablePath())"
+            /tmp/pw-install/node_modules/.bin/playwright install chromium || npx --yes playwright@1.62.1 install chromium
+            CHROME=$(NODE_PATH=/tmp/pw-install/node_modules node -e "console.log(require('playwright').chromium.executablePath())")
+          fi
+          echo "CHROME_PATH=$CHROME" >> "$GITHUB_ENV"
+          echo "Using CHROME_PATH=$CHROME"
+
+      - name: Legacy pytest suites
+        run: |
+          (cd initial_workspace && ../.venv/bin/python -m pytest tests -q)
+          (cd reference_solution && ../.venv/bin/python -m pytest tests -q)
+
+      - name: Four-state selftest matrix (initial, clipped, reference-A, alternative-B)
+        run: |
+          PYTHON="$PWD/.venv/bin/python" ./verifier/selftest_matrix.sh --evidence ci-runs/matrix
+          cat ci-runs/matrix/selftest-log.txt
+
+      - name: End-to-end interaction path replay
+        run: |
+          .venv/bin/python verifier/run_path.py --evidence ci-runs/path
+          cat ci-runs/path/path.json
+
+      - name: Patch apply and byte-level check
+        run: |
+          mkdir -p ci-runs/patched
+          cp -a initial_workspace/. ci-runs/patched/
+          (
+            cd ci-runs/patched
+            git -c core.autocrlf=false apply --check ../../reference_solution/solution.patch
+            git -c core.autocrlf=false apply ../../reference_solution/solution.patch
+          )
+          diff -ru --exclude=.local --exclude=node_modules --exclude=dist --exclude=__pycache__ --exclude=.pytest_cache ci-runs/patched reference_solution
+          echo "PATCH BYTE DIFF CLEAN"
+          .venv/bin/python verifier/run_verifier.py --workspace ci-runs/patched --evidence ci-runs/patched-evidence
+
+      - name: Upload Linux verification artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-verifier-evidence
+          path: |
+            ci-sha256.log
+            ci-runs/matrix/selftest-log.txt
+            ci-runs/matrix/report.json
+            ci-runs/matrix/matrix/*/report.json
+            ci-runs/path/path.json
+            ci-runs/path/*.png
+            ci-runs/patched-evidence/report.json
+          if-no-files-found: warn
+
+  docker-compose:
+    name: Docker Compose Build & Smoke Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Docker environment info
+        run: |
+          docker version
+          docker compose version
+
+      - name: Build initial_workspace image
+        working-directory: initial_workspace
+        run: |
+          docker compose build --progress=plain
+
+      - name: Build, start and smoke-test reference_solution
+        working-directory: reference_solution
+        run: |
+          docker compose build --progress=plain
+          docker compose up -d --wait
+          docker compose ps
+          python3 - <<'PY'
+          import json, urllib.request
+          for label, url in [
+              ("health", "http://127.0.0.1:8000/api/health"),
+              ("compact", "http://127.0.0.1:8000/api/work-orders?view=compact&limit=8&cursor=0"),
+              ("full", "http://127.0.0.1:8000/api/work-orders?page=1&page_size=8"),
+              ("web", "http://127.0.0.1:4173/"),
+          ]:
+              with urllib.request.urlopen(url, timeout=10) as r:
+                  body = r.read()
+                  print(f"{label}: HTTP {r.status}, bytes={len(body)}")
+                  assert r.status == 200
+                  if label == "compact":
+                      c_len = len(body)
+                      c_data = json.loads(body)
+                      assert len(c_data["items"]) == 8 and c_data["total"] == 90
+                      assert set(c_data["items"][0].keys()) == {"id","title","station","zone","region","priority","status","assignee","due"}
+                  elif label == "full":
+                      f_len = len(body)
+                      f_data = json.loads(body)
+                      assert len(f_data["items"]) == 8 and f_data["total"] == 90
+          ratio = c_len / f_len
+          print(f"compact/full byte ratio: {c_len}/{f_len} = {ratio:.3f} (< 0.65 required)")
+          assert ratio < 0.65
+          PY
+          docker compose logs --no-color
+          docker compose down -v

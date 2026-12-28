@@ -1,0 +1,18 @@
+services:
+  console:
+    build:
+      context: .
+      additional_contexts:
+        offline: ../offline
+    ports:
+      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:4173:4173"
+    volumes:
+      - orders:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; [u.urlopen('http://127.0.0.1:'+p,timeout=2).read() for p in ['8000/api/health','4173/']]"]
+      interval: 2s
+      timeout: 5s
+      retries: 8
+volumes:
+  orders: {}

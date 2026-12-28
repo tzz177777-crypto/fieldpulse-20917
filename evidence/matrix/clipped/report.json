@@ -1,0 +1,201 @@
+{
+  "workspace": "clipped",
+  "layout": "css",
+  "status": "FAIL",
+  "passed": 17,
+  "total": 26,
+  "started_in_seconds": 3.953,
+  "utc": "2026-12-26T21:28:30.591897+00:00",
+  "engine": "159.0.8154.113",
+  "node": "v22.17.0",
+  "python": "3.12.14",
+  "screenshots": [
+    "screenshots/desktop.png",
+    "screenshots/landscape.png",
+    "screenshots/long-title.png",
+    "screenshots/portrait.png",
+    "screenshots/tablet-detail.png",
+    "screenshots/tablet.png"
+  ],
+  "checks": [
+    {
+      "name": "api.seed_and_legacy_api",
+      "passed": true,
+      "detail": {
+        "seed_count": 90,
+        "page_size": 7
+      }
+    },
+    {
+      "name": "api.projection",
+      "passed": true,
+      "detail": {
+        "compact_bytes": 1736,
+        "full_bytes": 5310
+      }
+    },
+    {
+      "name": "api.cursor_and_validation",
+      "passed": true,
+      "detail": {
+        "filtered_rows": 23,
+        "invalid_requests": 6
+      }
+    },
+    {
+      "name": "width.desktop",
+      "passed": true,
+      "detail": {
+        "scrollWidth": 1440,
+        "viewport": [
+          1440,
+          900
+        ]
+      }
+    },
+    {
+      "name": "width.tablet",
+      "passed": true,
+      "detail": {
+        "scrollWidth": 768,
+        "viewport": [
+          768,
+          1024
+        ]
+      }
+    },
+    {
+      "name": "width.portrait",
+      "passed": true,
+      "detail": {
+        "scrollWidth": 390,
+        "viewport": [
+          390,
+          844
+        ]
+      }
+    },
+    {
+      "name": "width.landscape",
+      "passed": true,
+      "detail": {
+        "scrollWidth": 844,
+        "viewport": [
+          844,
+          390
+        ]
+      }
+    },
+    {
+      "name": "mobile.render",
+      "passed": false,
+      "detail": "page.waitForFunction: Timeout 1800ms exceeded."
+    },
+    {
+      "name": "geometry.desktop",
+      "passed": true,
+      "detail": {
+        "ids": [
+          91,
+          92
+        ],
+        "titles": [
+          "临时复核 31bbd696df79｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 c4ca6dca5de3f3b854e67bd1f36df995d155",
+          "临时复核 e2a6b3746e22｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 6185d88594da6920715ef5d8783cc4b9d220"
+        ]
+      }
+    },
+    {
+      "name": "geometry.tablet",
+      "passed": false,
+      "detail": "zone: invisible"
+    },
+    {
+      "name": "geometry.portrait",
+      "passed": false,
+      "detail": "title: outside viewport {\"x\":27,\"y\":305,\"width\":1230,\"height\":25.5,\"top\":305,\"right\":1257,\"bottom\":330.5,\"left\":27}"
+    },
+    {
+      "name": "geometry.landscape",
+      "passed": false,
+      "detail": "title: outside viewport {\"x\":29,\"y\":201,\"width\":1230,\"height\":25.5,\"top\":201,\"right\":1259,\"bottom\":226.5,\"left\":29}"
+    },
+    {
+      "name": "tablet.inspector",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "touch.portrait",
+      "passed": false,
+      "detail": "open: outside viewport {\"x\":1187,\"y\":408.5,\"width\":70,\"height\":44,\"top\":408.5,\"right\":1257,\"bottom\":452.5,\"left\":1187}"
+    },
+    {
+      "name": "touch.landscape",
+      "passed": false,
+      "detail": "open: outside viewport {\"x\":1189,\"y\":268,\"width\":70,\"height\":44,\"top\":268,\"right\":1259,\"bottom\":312,\"left\":1189}"
+    },
+    {
+      "name": "touch.filter",
+      "passed": true,
+      "detail": {
+        "compact_bytes": 1706,
+        "full_bytes": 5265
+      }
+    },
+    {
+      "name": "touch.cursor",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "resize.state",
+      "passed": false,
+      "detail": "locator.click: Timeout 1800ms exceeded.\nCall log:\n  - waiting for locator('[data-order=\"91\"]:visible').first().getByTestId('open')\n    - locator resolved to <button class=\"inspect\" data-testid=\"open\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - element is outside of the viewport\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable"
+    },
+    {
+      "name": "desktop.sort",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "desktop.csv",
+      "passed": true,
+      "detail": {
+        "rows": 25
+      }
+    },
+    {
+      "name": "desktop.json",
+      "passed": true,
+      "detail": {
+        "rows": 25
+      }
+    },
+    {
+      "name": "desktop.note",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "desktop.batch-status",
+      "passed": false,
+      "detail": "Missing batch status"
+    },
+    {
+      "name": "desktop.batch-assignee",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "desktop.batch-archive",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "mobile.offline-draft",
+      "passed": false,
+      "detail": "locator.tap: Timeout 1800ms exceeded.\nCall log:\n  - waiting for locator('[data-order=\"90\"]:visible').first().getByTestId('open')\n    - locator resolved to <button class=\"inspect\" data-testid=\"open\">…</button>\n  - attempting tap action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - element is outside of the viewport\n    - retrying tap action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n     "
+    }
+  ]
+}

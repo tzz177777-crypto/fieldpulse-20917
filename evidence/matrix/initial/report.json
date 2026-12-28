@@ -1,0 +1,191 @@
+{
+  "workspace": "initial_workspace",
+  "layout": "css",
+  "status": "FAIL",
+  "passed": 11,
+  "total": 26,
+  "started_in_seconds": 3.969,
+  "utc": "2026-12-26T21:28:13.299069+00:00",
+  "engine": "159.0.8154.113",
+  "node": "v22.17.0",
+  "python": "3.12.14",
+  "screenshots": [
+    "screenshots/desktop.png",
+    "screenshots/landscape-fixed.png",
+    "screenshots/landscape.png",
+    "screenshots/long-title.png",
+    "screenshots/portrait-fixed.png",
+    "screenshots/portrait.png",
+    "screenshots/tablet-fixed.png",
+    "screenshots/tablet.png"
+  ],
+  "checks": [
+    {
+      "name": "api.seed_and_legacy_api",
+      "passed": true,
+      "detail": {
+        "seed_count": 90,
+        "page_size": 7
+      }
+    },
+    {
+      "name": "api.projection",
+      "passed": false,
+      "detail": [
+        "E     At index 0 diff: {'id': 90, 'title': '1号主变高压侧套管红外复测', 'station': '北岭变电站', 'zone': '主变区', 'region': '北区', 'priority': '紧急', 'status': '进行中', 'assignee': '陈一', 'due': '2026-12-27T09:00', 'asset': '220 kV · 主变 01', 'description': '复核上次测温记录，补充三相热像和环境温度。', 'checklist': ['核对巡检区域与设备编号', '复核上次测温记录，补充三相热像和环境温度。', '附现场记录，提交值班负责人复核'], 'history': [{'time': '2026-12-26T21:00', 'text': '计划班组生成周期巡检工单'}, {'time': '2026-12-27T03:00', 'text': '值班人员确认设备台账与巡检范围'}], 'note': '', 'archived': 0} != {'assignee': '陈一', 'id': 90, 'title': '1号主变高压侧套管红外复测', 'station': '北岭变电站', 'region': '北区', 'prio...",
+        "E     ",
+        "E     ...Full output truncated (3 lines hidden), use '-vv' to show"
+      ]
+    },
+    {
+      "name": "api.cursor_and_validation",
+      "passed": false,
+      "detail": [
+        "    assert 0 < len(result[\"items\"]) <= 7 and result[\"total\"] == len(expected)",
+        "E   AssertionError: assert (12 <= 7)",
+        "E    +  where 12 = len([{'archived': 0, 'asset': '110 kV · 断路器 02', 'assignee': '苏遥', 'checklist': ['核对巡检区域与设备编号', '核对现场指示与后台信号，记录异常时间。', '附现...t': '110 kV · 直流屏 03', 'assignee': '林舟', 'checklist': ['核对巡检区域与设备编号', '核对监测终端与交接记录的差异。', '附现场记录，提交值班负责人复核'], ...}, ...])"
+      ]
+    },
+    {
+      "name": "width.desktop",
+      "passed": true,
+      "detail": {
+        "scrollWidth": 1440,
+        "viewport": [
+          1440,
+          900
+        ]
+      }
+    },
+    {
+      "name": "width.tablet",
+      "passed": false,
+      "detail": "Mobile layout viewport 1260x1680 instead of 768x1024. Fixed CSS viewport {\"innerWidth\":768,\"scrollWidth\":1260}"
+    },
+    {
+      "name": "width.portrait",
+      "passed": false,
+      "detail": "Mobile layout viewport 1260x2727 instead of 390x844. Fixed CSS viewport {\"innerWidth\":390,\"scrollWidth\":1260}"
+    },
+    {
+      "name": "width.landscape",
+      "passed": false,
+      "detail": "Mobile layout viewport 1260x583 instead of 844x390. Fixed CSS viewport {\"innerWidth\":844,\"scrollWidth\":1260}"
+    },
+    {
+      "name": "mobile.render",
+      "passed": true,
+      "detail": {
+        "samples_ms": [
+          104.4,
+          101.2,
+          114.8
+        ],
+        "median_ms": 104.4
+      }
+    },
+    {
+      "name": "geometry.desktop",
+      "passed": true,
+      "detail": {
+        "ids": [
+          91,
+          92
+        ],
+        "titles": [
+          "临时复核 8f2cb89381f8｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 947649c936c3941095808e9b5420c6825e16",
+          "临时复核 13e3bb45aebf｜高压侧隔离开关位置指示、机构箱封堵和相邻间隔标识联合巡检 93537201a4c033299bb4f8f65b4aa521bdc2"
+        ]
+      }
+    },
+    {
+      "name": "geometry.tablet",
+      "passed": false,
+      "detail": "assign: invisible"
+    },
+    {
+      "name": "geometry.portrait",
+      "passed": false,
+      "detail": "assign: invisible"
+    },
+    {
+      "name": "geometry.landscape",
+      "passed": false,
+      "detail": "assign: invisible"
+    },
+    {
+      "name": "tablet.inspector",
+      "passed": false,
+      "detail": "Missing actual compact request with limit/cursor"
+    },
+    {
+      "name": "touch.portrait",
+      "passed": false,
+      "detail": "assign: invisible"
+    },
+    {
+      "name": "touch.landscape",
+      "passed": false,
+      "detail": "assign: invisible"
+    },
+    {
+      "name": "touch.filter",
+      "passed": false,
+      "detail": "Missing locator('[data-testid=\"filters\"]:visible').first()"
+    },
+    {
+      "name": "touch.cursor",
+      "passed": false,
+      "detail": "Missing actual compact request with limit/cursor"
+    },
+    {
+      "name": "resize.state",
+      "passed": false,
+      "detail": "locator.waitFor: Timeout 1800ms exceeded.\nCall log:\n  - waiting for locator('[data-testid=\"orders-card-list\"]:visible').first() to be visible\n"
+    },
+    {
+      "name": "desktop.sort",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "desktop.csv",
+      "passed": true,
+      "detail": {
+        "rows": 25
+      }
+    },
+    {
+      "name": "desktop.json",
+      "passed": true,
+      "detail": {
+        "rows": 25
+      }
+    },
+    {
+      "name": "desktop.note",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "desktop.batch-status",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "desktop.batch-assignee",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "desktop.batch-archive",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "mobile.offline-draft",
+      "passed": false,
+      "detail": "locator.tap: Timeout 1800ms exceeded.\nCall log:\n  - waiting for locator('[data-testid=\"close\"]:visible').first()\n"
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "utc": "2026-12-28T00:35:53.628Z",
+  "engine": "159.0.8154.113",
+  "status": "PASS",
+  "id": 91,
+  "events": [
+    {
+      "seq": 1,
+      "ms": 548.9,
+      "event": "request",
+      "method": "GET",
+      "path": "/api/work-orders?sort=id&direction=desc&page=1&page_size=12"
+    },
+    {
+      "seq": 2,
+      "ms": 558.5,
+      "event": "response",
+      "status": 200,
+      "path": "/api/work-orders?sort=id&direction=desc&page=1&page_size=12"
+    },
+    {
+      "seq": 3,
+      "ms": 617,
+      "event": "request",
+      "method": "GET",
+      "path": "/api/work-orders/91"
+    },
+    {
+      "seq": 4,
+      "ms": 621.5,
+      "event": "response",
+      "status": 200,
+      "path": "/api/work-orders/91"
+    },
+    {
+      "seq": 5,
+      "ms": 623.2,
+      "event": "desktop-and-http",
+      "code": "FP-0091",
+      "id": 91,
+      "title": "接地复查 2e0d3fff",
+      "detail": {
+        "id": 91,
+        "title": "接地复查 2e0d3fff",
+        "station": "青石变电站",
+        "zone": "母线区",
+        "region": "东区",
+        "priority": "常规",
+        "status": "待处理",
+        "assignee": "巡检甲",
+        "due": "2026-12-31T12:00",
+        "asset": "待核对",
+        "description": "核查现场并填写巡检记录。",
+        "checklist": [],
+        "history": [],
+        "note": "",
+        "archived": 0
+      }
+    },
+    {
+      "seq": 6,
+      "ms": 973.9,
+      "event": "request",
+      "method": "GET",
+      "path": "/api/work-orders?sort=id&direction=desc&page=1&page_size=100"
+    },
+    {
+      "seq": 7,
+      "ms": 983.3,
+      "event": "response",
+      "status": 200,
+      "path": "/api/work-orders?sort=id&direction=desc&page=1&page_size=100"
+    },
+    {
+      "seq": 8,
+      "ms": 1073,
+      "event": "csv-export",
+      "head": "id,title,station,zone,region,priority,status,assignee,due,note",
+      "line": "\"91\",\"接地复查 2e0d3fff\",\"青石变电站\",\"母线区\",\"东区\",\"常规\",\"待处理\",\"巡检甲\",\"2026-12-31T12:00\",\"\""
+    },
+    {
+      "seq": 9,
+      "ms": 1090.1,
+      "event": "request",
+      "method": "GET",
+      "path": "/api/work-orders?sort=id&direction=desc&page=1&page_size=100"
+    },
+    {
+      "seq": 10,
+      "ms": 1098.9,
+      "event": "response",
+      "status": 200,
+      "path": "/api/work-orders?sort=id&direction=desc&page=1&page_size=100"
+    },
+    {
+      "seq": 11,
+      "ms": 1163.1,
+      "event": "json-export",
+      "item": {
+        "id": 91,
+        "title": "接地复查 2e0d3fff",
+        "station": "青石变电站",
+        "zone": "母线区",
+        "region": "东区",
+        "priority": "常规",
+        "status": "待处理",
+        "assignee": "巡检甲",
+        "due": "2026-12-31T12:00",
+        "asset": "待核对",
+        "description": "核查现场并填写巡检记录。",
+        "checklist": [],
+        "history": [],
+        "note": "",
+        "archived": 0
+      }
+    },
+    {
+      "seq": 12,
+      "ms": 1367.5,
+      "event": "request",
+      "method": "GET",
+      "path": "/api/work-orders?sort=id&direction=desc&view=compact&limit=8&cursor=0"
+    },
+    {
+      "seq": 13,
+      "ms": 1373.4,
+      "event": "response",
+      "status": 200,
+      "path": "/api/work-orders?sort=id&direction=desc&view=compact&limit=8&cursor=0"
+    },
+    {
+      "seq": 14,
+      "ms": 1436,
+      "event": "center-tap",
+      "label": "assign",
+      "x": 59.5,
+      "y": 195,
+      "width": 61,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "seq": 15,
+      "ms": 1547.7,
+      "event": "center-tap",
+      "label": "assignee",
+      "x": 422,
+      "y": 185,
+      "width": 312,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "seq": 16,
+      "ms": 1555.5,
+      "event": "request",
+      "method": "PATCH",
+      "path": "/api/work-orders",
+      "data": {
+        "ids": [
+          91
+        ],
+        "assignee": "林舟"
+      }
+    },
+    {
+      "seq": 17,
+      "ms": 1564.8,
+      "event": "response",
+      "status": 200,
+      "path": "/api/work-orders"
+    },
+    {
+      "seq": 18,
+      "ms": 1567.9,
+      "event": "request",
+      "method": "GET",
+      "path": "/api/work-orders?sort=id&direction=desc&view=compact&limit=8&cursor=0"
+    },
+    {
+      "seq": 19,
+      "ms": 1569.7,
+      "event": "readback",
+      "id": 91,
+      "key": "assignee",
+      "value": "林舟"
+    },
+    {
+      "seq": 20,
+      "ms": 1573.5,
+      "event": "response",
+      "status": 200,
+      "path": "/api/work-orders?sort=id&direction=desc&view=compact&limit=8&cursor=0"
+    },
+    {
+      "seq": 21,
+      "ms": 1623.3,
+      "event": "center-tap",
+      "label": "escalate",
+      "x": 124.5,
+      "y": 195,
+      "width": 61,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "seq": 22,
+      "ms": 1627.2,
+      "event": "request",
+      "method": "PATCH",
+      "path": "/api/work-orders",
+      "data": {
+        "ids": [
+          91
+        ],
+        "priority": "紧急"
+      }
+    },
+    {
+      "seq": 23,
+      "ms": 1633.6,
+      "event": "response",
+      "status": 200,
+      "path": "/api/work-orders"
+    },
+    {
+      "seq": 24,
+      "ms": 1635.9,
+      "event": "request",
+      "method": "GET",
+      "path": "/api/work-orders?sort=id&direction=desc&view=compact&limit=8&cursor=0"
+    },
+    {
+      "seq": 25,
+      "ms": 1638.7,
+      "event": "readback",
+      "id": 91,
+      "key": "priority",
+      "value": "紧急"
+    },
+    {
+      "seq": 26,
+      "ms": 1641.1,
+      "event": "response",
+      "status": 200,
+      "path": "/api/work-orders?sort=id&direction=desc&view=compact&limit=8&cursor=0"
+    },
+    {
+      "seq": 27,
+      "ms": 1710.2,
+      "event": "center-tap",
+      "label": "open",
+      "x": 780,
+      "y": 195,
+      "width": 70,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "seq": 28,
+      "ms": 1721.1,
+      "event": "request",
+      "method": "GET",
+      "path": "/api/work-orders/91"
+    },
+    {
+      "seq": 29,
+      "ms": 1725.6,
+      "event": "response",
+      "status": 200,
+      "path": "/api/work-orders/91"
+    },
+    {
+      "seq": 30,
+      "ms": 1758.7,
+      "event": "center-tap",
+      "label": "close",
+      "x": 787,
+      "y": 49.40625,
+      "width": 44,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "seq": 31,
+      "ms": 1778,
+      "event": "center-tap",
+      "label": "archive",
+      "x": 189.5,
+      "y": 195,
+      "width": 61,
+      "height": 44,
+      "hit": true
+    },
+    {
+      "seq": 32,
+      "ms": 1781.8,
+      "event": "request",
+      "method": "PATCH",
+      "path": "/api/work-orders",
+      "data": {
+        "ids": [
+          91
+        ],
+        "archived": true
+      }
+    },
+    {
+      "seq": 33,
+      "ms": 1788.2,
+      "event": "response",
+      "status": 200,
+      "path": "/api/work-orders"
+    },
+    {
+      "seq": 34,
+      "ms": 1790.3,
+      "event": "request",
+      "method": "GET",
+      "path": "/api/work-orders?sort=id&direction=desc&view=compact&limit=8&cursor=0"
+    },
+    {
+      "seq": 35,
+      "ms": 1793.6,
+      "event": "readback",
+      "id": 91,
+      "key": "archived",
+      "value": 1
+    },
+    {
+      "seq": 36,
+      "ms": 1795,
+      "event": "response",
+      "status": 200,
+      "path": "/api/work-orders?sort=id&direction=desc&view=compact&limit=8&cursor=0"
+    },
+    {
+      "seq": 37,
+      "ms": 1805.1,
+      "event": "removed-from-active-list",
+      "id": 91
+    }
+  ]
+}
